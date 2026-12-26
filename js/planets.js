@@ -77,10 +77,7 @@ function update() {
   planets.height = parentHeight;
   planets.width = parentWidth;
 
-  let widthRatio = planets.width * 0.3;
-  if (parentWidth > 1233) {
-    widthRatio = planets.width * 0.15;
-  }
+  let widthRatio = planets.width * 0.35;
 
   center = [planets.width / 2, planets.height / 2];
 
