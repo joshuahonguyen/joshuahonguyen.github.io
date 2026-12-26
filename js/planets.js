@@ -10,6 +10,12 @@ function planet(angle, pos, size) {
   const ox = rx * magic;
   const oy = ry * magic;
 
+  planetRatio = 0.03;
+  if (planets.parentElement.clientWidth > 1233) {
+    planetRatio = 0.015;
+  }
+
+
   ctx.beginPath();
   ctx.strokeStyle = "Purple";
   ctx.moveTo(x + rx, y);
@@ -24,7 +30,7 @@ function planet(angle, pos, size) {
   ctx.arc(
     x + rx * Math.cos(pos),
     y + ry * Math.sin(pos),
-    planets.width * .03,
+    planets.width * planetRatio,
     0,
     2 * Math.PI,
   );
@@ -47,7 +53,7 @@ function planet(angle, pos, size) {
     ctx.arc(
       x + rx * Math.cos(pos),
       y + ry * Math.sin(pos),
-      planets.width * .03,
+      planets.width * planetRatio,
       0,
       2 * Math.PI,
     );
@@ -71,7 +77,10 @@ function update() {
   planets.height = parentHeight;
   planets.width = parentWidth;
 
-  let widthRatio = planets.width * 0.45;
+  let widthRatio = planets.width * 0.3;
+  if (parentWidth > 1233) {
+    widthRatio = planets.width * 0.15;
+  }
 
   center = [planets.width / 2, planets.height / 2];
 
