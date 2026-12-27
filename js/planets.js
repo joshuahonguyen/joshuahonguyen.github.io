@@ -15,7 +15,6 @@ function planet(angle, pos, size) {
     planetRatio = 0.015;
   }
 
-
   ctx.beginPath();
   ctx.strokeStyle = "Purple";
   ctx.moveTo(x + rx, y);
@@ -71,13 +70,20 @@ let center;
 const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
 let parentWidth = 820;
 let parentHeight = 307;
+
+let zoom = 820;
+
 function update() {
   parentWidth = planets.parentElement.clientWidth;
 
   planets.height = parentHeight;
   planets.width = parentWidth;
 
-  let widthRatio = planets.width * 0.35;
+  let widthRatio = planets.width * 0.45;
+  if (parentWidth > 820) {
+    let scaleFactor = 820 / parentWidth;
+    widthRatio *= scaleFactor;
+  }
 
   center = [planets.width / 2, planets.height / 2];
 
